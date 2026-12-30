@@ -11,46 +11,55 @@ import { works } from '../content/portfolio'
 import type { Work } from '../content/types'
 import { ui } from '../content/ui'
 import { html, type SafeHtml } from '../lib/html'
-import { getLang, t } from '../lib/i18n'
-import { playerUrl } from '../lib/video'
+import { getLang, t, type Lang } from '../lib/i18n'
+import { playerUrl, youtubeAnswers } from '../lib/video'
 
 const work = works.find((w) => w.id === document.body.dataset.work)
 if (!work) throw new Error(`No work "${document.body.dataset.work}" in content/portfolio.ts`)
 
-/** The link that is playing. When a language switch brings another video, that one waits for its own click. */
-let playing: string | null = null
-onAction('play', (_el, event) => {
+/** The link that is playing. After a language switch the video waits for its own click again. */
+let playing: { url: string; lang: Lang } | null = null
+
+function play(url: string) {
+  playing = { url, lang: getLang() }
+  repaint()
+  document.querySelector<HTMLElement>('.film iframe')?.focus()
+}
+
+onAction('play', async (_el, event) => {
   const { ctrlKey, metaKey, shiftKey } = event as MouseEvent
   if (ctrlKey || metaKey || shiftKey) return // opens the link itself, as anywhere
   event.preventDefault()
-  playing = videoOf(work)
-  repaint()
-  document.querySelector<HTMLElement>('.film iframe')?.focus()
+  const [url, other] = videosOf(work)
+  play(url)
+  const started = playing
+  if (other && playerUrl(url)?.includes('youtube') && !(await youtubeAnswers()) && playing === started) play(other)
 })
 
-/** The video in the reader's language if there is one, else in the other language. */
-function videoOf(w: Work): string | null {
-  return getLang() === 'zh' ? (w.video.zh ?? w.video.en) : (w.video.en ?? w.video.zh)
+/** The video in the reader's language first, then the same one on the other site. */
+function videosOf({ video: { zh, en } }: Work): string[] {
+  return (getLang() === 'zh' ? [zh, en] : [en, zh]).filter((url) => url !== null)
 }
 
 /** The cover, or the video behind it. Nothing is loaded from the video site before the click. */
 function film(w: Work): SafeHtml {
   const cover = html`<img src="${w.cover}" width="1280" height="720" alt="" />`
-  const url = videoOf(w)
-  if (playing !== url) playing = null
+  const [url, other] = videosOf(w)
   if (!url) return html`<div class="film">${cover}</div>`
-  const player = playerUrl(url)
-  if (player && playing) {
-    return html`
-      <div class="film ${w.video.tall ? 'film--tall' : 'film--wide'}">
-        <iframe src="${player}" title="${t(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-    `
-  }
+  const player = playing?.lang === getLang() ? playerUrl(playing.url) : null
   return html`
-    <a class="film" href="${url}" target="_blank" rel="noopener" ${player ? html`data-action="play"` : null} aria-label="${t(ui.portfolio.play)}: ${t(w.title)}">
-      ${cover}<span class="play">${icons.play}</span>
-    </a>
+    ${player
+      ? html`
+          <div class="film ${w.video.tall ? 'film--tall' : 'film--wide'}">
+            <iframe src="${player}" title="${t(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        `
+      : html`
+          <a class="film" href="${url}" target="_blank" rel="noopener" ${playerUrl(url) ? html`data-action="play"` : null} aria-label="${t(ui.portfolio.play)}: ${t(w.title)}">
+            ${cover}<span class="play">${icons.play}</span>
+          </a>
+        `}
+    ${other ? html`<p class="film-elsewhere"><a href="${other}" target="_blank" rel="noopener">${t(ui.portfolio.playElsewhere)}</a></p>` : null}
   `
 }
 

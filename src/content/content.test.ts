@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { site } from '../config/site'
 import { parseYm } from '../lib/dates'
 import { works } from './portfolio'
+import { playerUrl } from '../lib/video'
 import { referees } from './referees'
 import { about, timeline } from './resume'
 import { card, china, note, supportIntro } from './support'
@@ -118,6 +119,13 @@ describe('portfolio', () => {
 
   it('has the pictures under the steps', () => {
     for (const src of works.flatMap((w) => (w.picture ? Object.values(w.picture.src) : []))) expect(existsSync(inPublic(src)), src).toBe(true)
+  })
+
+  it('plays Bilibili in Chinese and YouTube in English', () => {
+    for (const { id, video } of works) {
+      if (video.zh) expect(playerUrl(video.zh), id).toContain('player.bilibili.com')
+      if (video.en) expect(playerUrl(video.en), id).toContain('youtube-nocookie.com')
+    }
   })
 
   it('offers an action on apps, and only on apps', () => {

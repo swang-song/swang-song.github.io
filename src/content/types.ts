@@ -64,7 +64,7 @@ export interface Work {
   cover: string
   /** A line that must travel with the work. */
   note?: L10n
-  /** The video, one address per language: a normal YouTube or Bilibili link. null shows the cover alone. */
+  /** The video: the normal Bilibili link for Chinese, the YouTube link for English. null shows the cover alone. */
   video: { zh: string | null; en: string | null; /** 9:16 instead of 16:9 */ tall?: boolean }
   /** Apps only: where to get it, and what to know before the click. null shows "coming soon" instead of a link. */
   action?: { label: L10n; href: string | null; hint?: L10n }

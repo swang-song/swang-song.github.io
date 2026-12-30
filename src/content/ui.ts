@@ -40,6 +40,8 @@ export const ui = {
     comingSoon: { zh: '即将发布', en: 'Coming soon' },
     open: { zh: '点开看看', en: 'Take a look' },
     play: { zh: '播放', en: 'Play' },
+    /** Under the video: the way out when its site does not open. Chinese plays Bilibili, English YouTube. */
+    playElsewhere: { zh: '打不开？去 YouTube 看', en: 'Not playing? Watch on Bilibili' },
     howTo: { zh: '怎么用', en: 'How to use it' },
     support: {
       zh: '如果你觉得有意思，欢迎支持一下作者。',

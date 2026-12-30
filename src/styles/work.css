@@ -54,6 +54,13 @@
   aspect-ratio: 16 / 9;
 }
 
+/* The same film on the other site, for when this one does not open. */
+.film-elsewhere {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
 /* An upright film: as high as the screen allows, in the middle. */
 .film--tall {
   width: min(100%, 26rem, calc(82vh * 9 / 16));

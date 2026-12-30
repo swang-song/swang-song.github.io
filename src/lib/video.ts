@@ -14,3 +14,11 @@ export function playerUrl(link: string): string | null {
   }
   return null
 }
+
+/** Whether YouTube answers here. In mainland China it does not, and its player would stay blank. */
+export function youtubeAnswers(): Promise<boolean> {
+  return Promise.race([
+    fetch('https://www.youtube-nocookie.com/favicon.ico', { mode: 'no-cors', cache: 'no-store' }).then(() => true),
+    new Promise<boolean>((resolve) => setTimeout(resolve, 4000, false)),
+  ]).catch(() => false)
+}
