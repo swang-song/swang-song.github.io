@@ -18,7 +18,7 @@ export const works: Work[] = [
       en: 'Auto Gladiators, a Dota 2 custom game, does not tell you who you fight next. This helper does.',
     },
     cover: './images/covers/auto-gladiators-helper.jpg',
-    video: { zh: null, en: null },
+    video: { zh: 'https://www.bilibili.com/video/BV1un2CzrEoW/', en: 'https://youtu.be/Na1EcZK8vvU' },
     action: {
       label: { zh: '点此下载', en: 'Download' },
       href: 'https://github.com/swang-song/AutoGladiatorsHelper/releases/latest/download/AutoGladiatorsHelper.zip',
