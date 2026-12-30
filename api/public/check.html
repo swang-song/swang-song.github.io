@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>核对登记</title>
+<!--
+  For the owner's phone: the notes that wait for a check, with their amounts. Open it once
+  as /check#<the owner's key>. The key stays in this browser and leaves the address bar.
+-->
+<style>
+  :root { color-scheme: light dark; --page: #fff; --panel: #f5f5f7; --ink: #1d1d1f; --ink-2: #5f5f66; --ok: #1a7f37 }
+  @media (prefers-color-scheme: dark) { :root { --page: #0b0b0c; --panel: #1b1b1e; --ink: #f5f5f7; --ink-2: #a1a1a8; --ok: #4cc26a } }
+  * { box-sizing: border-box }
+  body { margin: 0 auto; max-width: 560px; padding: 32px 20px 64px; background: var(--page); color: var(--ink); font: 17px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif }
+  h1 { margin: 0 0 4px; font-size: 32px }
+  h2 { margin: 48px 0 0; font-size: 21px }
+  p { margin: 0; color: var(--ink-2) }
+  article { margin-top: 16px; padding: 20px; border-radius: 18px; background: var(--panel) }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 21px; font-weight: 600; overflow-wrap: anywhere }
+  .buttons { display: flex; gap: 12px; margin-top: 16px }
+  button { flex: 1; min-height: 48px; border: 0; border-radius: 999px; font: inherit; color: var(--ink); background: var(--page); cursor: pointer }
+  button.yes { background: var(--ink); color: var(--page) }
+  button:disabled { opacity: .5 }
+  .done { padding: 14px 20px }
+  .done .top { font-size: 17px; font-weight: 400 }
+  .done .buttons { margin-top: 8px }
+  .done button { flex: none; min-height: 40px; padding: 0 18px }
+  .verified { color: var(--ok) }
+  form { display: flex; gap: 12px; margin-top: 16px }
+  input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid #85858c; border-radius: 12px; font: inherit; color: inherit; background: none }
+</style>
+</head>
+<body>
+<h1>核对登记</h1>
+<p id="status" role="status">正在读取…</p>
+<main></main>
+<script>
+const main = document.querySelector('main')
+const status = document.querySelector('#status')
+const STORE = 'notes-key'
+let notes = []
+let round = 0 // counts loads and taps, so that a late answer to an older one is not shown
+
+if (location.hash.length > 1) {
+  localStorage.setItem(STORE, location.hash.slice(1))
+  history.replaceState(null, '', location.pathname)
+}
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props)
+  node.append(...children)
+  return node
+}
+
+async function call(body) {
+  const res = await fetch('admin', {
+    method: body ? 'POST' : 'GET',
+    headers: { authorization: `Bearer ${localStorage.getItem(STORE)}` },
+    body: body && JSON.stringify(body),
+    signal: AbortSignal.timeout(20000),
+  })
+  if (res.status === 403) throw new Error('key')
+  if (!res.ok) throw new Error('server')
+  return res.json()
+}
+
+const money = (note) => (note.currency === 'AUD' ? `A$${(note.cents / 100).toFixed(2)}` : `${(note.cents / 100).toFixed(2)} 元`)
+const when = (ms) => new Date(ms).toLocaleString('zh-CN', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+
+function card(note) {
+  const button = (text, next, look = '') => el('button', { type: 'button', className: look, textContent: text, onclick: (e) => mark(note, next, e.target.closest('article')) })
+  const waiting = note.status === 'unverified'
+  return el('article', { className: waiting ? '' : 'done' },
+    el('div', { className: 'top' }, el('span', { textContent: note.name ?? '匿名' }), el('span', { textContent: `${money(note)}` })),
+    el('p', {}, when(note.created_at), waiting ? '' : el('span', { className: note.status, textContent: note.status === 'verified' ? '　✓ 已核对' : '　已藏掉' })),
+    el('div', { className: 'buttons' }, ...(waiting ? [button('收到了', 'verified', 'yes'), button('没收到，藏掉', 'hidden')] : [button('改回未核对', 'unverified')])))
+}
+
+function show() {
+  const waiting = notes.filter((n) => n.status === 'unverified')
+  const done = notes.filter((n) => n.status !== 'unverified').slice(0, 50)
+  status.textContent = waiting.length ? `${waiting.length} 条等你核对。元的对一下微信和支付宝的账单，A$ 的对一下 Stripe。时间是你手机上的时间。` : '都核对完了。'
+  main.replaceChildren(...waiting.map(card), ...(done.length ? [el('h2', { textContent: '处理过的' }), ...done.map(card)] : []))
+}
+
+async function mark(note, next, box) {
+  for (const b of box.querySelectorAll('button')) b.disabled = true
+  round++
+  try {
+    const { status } = await call({ id: note.id, status: next })
+    round++
+    notes = notes.map((n) => (n.id === note.id ? { ...n, status } : n))
+    show()
+  } catch (err) {
+    fail(err)
+    for (const b of box.querySelectorAll('button')) b.disabled = false
+  }
+}
+
+function fail(err) {
+  if (err.message !== 'key') return void (status.textContent = '没连上，请再试一次。')
+  status.textContent = '这个手机还没有钥匙，或者钥匙不对。'
+  const input = el('input', { type: 'password', autocomplete: 'current-password', ariaLabel: '钥匙' })
+  main.replaceChildren(el('form', { onsubmit: (e) => { e.preventDefault(); localStorage.setItem(STORE, input.value.trim()); load() } }, input, el('button', { className: 'yes', textContent: '打开' })))
+}
+
+async function load() {
+  const mine = ++round
+  try {
+    const loaded = (await call()).notes
+    if (mine !== round) return
+    notes = loaded
+    show()
+  } catch (err) {
+    fail(err)
+  }
+}
+load()
+// Coming back to the page after looking at the bills shows what is new.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load() })
+</script>
+</body>
+</html>

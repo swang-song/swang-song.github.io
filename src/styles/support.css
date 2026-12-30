@@ -1,0 +1,219 @@
+/* Support: ways to pay, the short note after paying, and the list of supporters. */
+
+.thanks {
+  margin-top: clamp(56px, 8vw, 88px);
+}
+
+.thanks h2,
+.note h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+.codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.code {
+  width: 240px;
+  text-align: center;
+}
+
+.code img,
+.code__empty {
+  width: 240px;
+  border-radius: 16px;
+}
+
+/* Scanners need the light background, in dark mode too. The thin edge shows where the card is on a white page. */
+.code img {
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.code__empty {
+  display: grid;
+  place-items: center;
+  height: 240px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.code p {
+  margin-top: 10px;
+}
+
+/* English: the code on the left, the amounts for this device on the right. */
+.pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 56px;
+}
+
+.pay .code {
+  width: 240px;
+}
+
+.pay h2 {
+  font-size: 1.25rem;
+}
+
+.pay__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pay__amounts .btn {
+  justify-content: center;
+  min-width: 72px;
+  min-height: 44px;
+}
+
+.pay .btn--quiet {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.note {
+  max-width: 40rem;
+  margin-top: clamp(40px, 6vw, 56px);
+}
+
+.note__help {
+  margin-top: 8px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.note__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 10rem) auto;
+  align-items: end;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+}
+
+.field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.field input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.field input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.note .btn {
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+}
+
+.note .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* A field only robots fill in. */
+.note__trap {
+  display: none;
+}
+
+.note__status {
+  min-height: 1.6em;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.supporters {
+  max-width: 40rem;
+  margin-top: 24px;
+}
+
+.supporters li {
+  display: flex;
+  flex-wrap: wrap; /* a long name gets a line of its own on a phone */
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.supporters__name {
+  flex: 1 1 auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.supporters__state,
+.supporters__when {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.supporters__state {
+  min-width: 5em; /* keeps the dates in one column */
+  margin-left: auto;
+  text-align: right;
+}
+
+.supporters__state.is-verified {
+  color: var(--verified);
+}
+
+.supporters__state.is-verified::before {
+  content: '✓ ';
+}
+
+@media (max-width: 640px) {
+  .codes {
+    gap: 16px;
+  }
+
+  .code {
+    width: calc(50% - 8px);
+    max-width: 240px;
+  }
+
+  .code img,
+  .code__empty {
+    width: 100%;
+  }
+
+  .code__empty {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .note__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

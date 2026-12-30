@@ -1,0 +1,285 @@
+/* Resume: introduction, timeline, referees. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(236px, 32vw, 360px);
+  align-items: center;
+  gap: clamp(32px, 7vw, 88px);
+}
+
+.hero__name {
+  font-size: clamp(2.75rem, 6.6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+}
+
+:lang(zh) .hero__name {
+  letter-spacing: 0.02em;
+}
+
+.hero__sign {
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: clamp(1.1875rem, 2.4vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.hero__about {
+  max-width: 34rem;
+  margin-top: 32px;
+  font-size: 1.1875rem;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+}
+
+.hero__photo {
+  width: 100%;
+  border-radius: 24px;
+}
+
+/* --- timeline: date on the left, everything else on one line of sight --- */
+
+.entries {
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry__when {
+  color: var(--ink-2);
+  line-height: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry__title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+:lang(zh) .entry__title {
+  letter-spacing: 0;
+}
+
+.entry__place {
+  color: var(--ink-2);
+}
+
+.entry__story {
+  max-width: 40rem;
+  margin-top: 12px;
+}
+
+.entry__link {
+  margin-top: 12px;
+}
+
+.subs {
+  max-width: 40rem;
+  margin-top: 20px;
+  font-size: 0.9375rem;
+}
+
+.sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 24px;
+  padding: 10px 0;
+}
+
+.sub__label {
+  font-weight: 600;
+}
+
+.sub__when {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sub__fact {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+
+.sub__links {
+  display: flex;
+  gap: 20px;
+  grid-column: 1 / -1;
+}
+
+/* Chinese has no word spaces to stretch; a little more width avoids stranded last characters. */
+html:lang(zh) .hero__about {
+  max-width: 36rem;
+}
+
+html:lang(zh) :is(.entry__story, .subs) {
+  max-width: 42rem;
+}
+
+/* --- referees --- */
+
+.referees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.referee {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.referee__name {
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+.referee p {
+  text-wrap: pretty;
+}
+
+.referee__role {
+  margin-bottom: 12px;
+  color: var(--ink-2);
+}
+
+.referee__contact {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 12px;
+}
+
+/* Looks like the text links beside it; the arrow turns with the bubble. */
+.reveal {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+}
+
+.reveal::after {
+  content: '›';
+  display: inline-block;
+  margin-inline-start: 0.4em;
+  transform: rotate(90deg);
+}
+
+.reveal[aria-expanded='true']::after {
+  transform: rotate(-90deg);
+}
+
+.bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  display: grid;
+  scroll-margin: 16px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+.bubble a {
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__photo {
+    order: -1;
+    width: min(56vw, 220px);
+    border-radius: 20px;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 28px 0;
+  }
+
+  .entry__title {
+    font-size: 1.3125rem;
+    line-height: 1.75rem;
+  }
+
+  .entry__when {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .referees {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  /* No room beside anything here: the bubble pushes the footer down instead of covering it. */
+  .referee__contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bubble {
+    position: static;
+    margin-top: 4px;
+  }
+}
+
+/* Taller links for fingers (see base.css), with the spacing around them kept as it was. */
+@media (pointer: coarse) {
+  .hero__links {
+    row-gap: 0;
+    margin-top: 20px;
+  }
+
+  .entry__link {
+    margin: 4px 0 -8px;
+  }
+
+  .sub__links {
+    margin-bottom: -8px;
+  }
+
+  .referee__contact {
+    row-gap: 0;
+    margin-top: 4px;
+  }
+}
+
+@media print {
+  .hero__photo {
+    max-width: 160px;
+  }
+
+  .entry {
+    break-inside: avoid;
+    padding: 14px 0;
+  }
+
+  .block {
+    margin-top: 28px;
+  }
+}

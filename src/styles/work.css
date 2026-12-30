@@ -1,0 +1,109 @@
+/* The page of one work: one column, the download first. */
+
+.work-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.back::before {
+  content: '‹';
+  display: inline-block;
+  margin-inline-end: 0.28em;
+}
+
+.work-page h1 {
+  margin-top: 20px;
+  font-size: clamp(2.125rem, 5vw, 3.25rem);
+}
+
+.work-page__intro {
+  max-width: 42rem;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 1.1875rem;
+  text-wrap: balance;
+}
+
+.work-page__note {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.film {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-top: 32px;
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.film img {
+  width: 100%;
+}
+
+.film iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.film--wide {
+  aspect-ratio: 16 / 9;
+}
+
+/* An upright film: as high as the screen allows, in the middle. */
+.film--tall {
+  width: min(100%, 26rem, calc(82vh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 28px;
+}
+
+.get .btn {
+  min-height: 44px;
+}
+
+.get__hint {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.how {
+  margin-top: clamp(48px, 7vw, 72px);
+}
+
+.how h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+.how ol {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-inline-start: 1.4em;
+  list-style: decimal;
+}
+
+.how li {
+  padding-inline-start: 0.3em;
+  text-wrap: pretty;
+}
+
+.how li::marker {
+  color: var(--ink-2);
+}
+
+.how img {
+  margin-top: 28px;
+  border-radius: 16px;
+}

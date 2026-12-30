@@ -1,0 +1,28 @@
+# The notes service on Cloudflare Pages. From this folder:
+#
+#   npx wrangler@4 login                                              once, in the browser
+#   npx wrangler@4 d1 create home-notes                               put the id it prints below
+#   npx wrangler@4 d1 execute home-notes --remote --file schema.sql
+#   npx wrangler@4 pages project create home-notes --production-branch main --force   (--force: a pages.dev address)
+#   npx wrangler@4 pages secret put KEY                               a long random text, also in ../notes.local
+#   npx wrangler@4 pages deploy --branch main
+#
+# Then put https://<the address it prints>/notes into ../src/config/site.ts (supporters.api),
+# and { "url": "https://<the address it prints>/admin", "key": "…" } into ../notes.local.
+#
+# The owner opens https://<the address it prints>/check#<KEY> once on the phone.
+#
+# Use a pages.dev address, not workers.dev: that one is blocked in mainland China.
+# To try it here first: "pages dev" ignores the settings below, so give them as flags
+# (--d1 DB=<database_id> --binding ORIGIN=…) and put KEY=… into .dev.vars.
+name = "home-notes"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[vars]
+ORIGIN = "https://swang-song.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "home-notes"
+database_id = "79d6732a-c390-475f-82f9-9dff98fdff64"
