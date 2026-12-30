@@ -12,8 +12,8 @@ import type { L10n } from '../lib/i18n'
 export const supportIntro = {
   heading: { zh: '支持一下', en: 'Support my work' } satisfies L10n,
   body: {
-    zh: '我做的应用或视频，要是对你有用，或者你觉得有意思，可以支持一下。多少都行，谢谢你。',
-    en: 'If one of my apps or videos was useful to you, or you found it interesting, you can support my work. Any amount is fine. Thank you.',
+    zh: '我做的应用或视频，要是对您有用，或者您觉得有意思，可以支持一下。多少都行，谢谢您！',
+    en: 'If one of my apps or videos was useful to you, or you found it interesting, you can support my work. Any amount is fine. Thank you!',
   } satisfies L10n,
 }
 
@@ -53,7 +53,7 @@ export const note = {
   send: { zh: '登记', en: 'Add' },
   sending: { zh: '正在发送', en: 'Sending' },
   status: {
-    sent: { zh: '登记好了，已经在下面的名单里。谢谢你！', en: 'Done, you are on the list below. Thank you!' },
+    sent: { zh: '登记好了，已经在下面的名单里。谢谢您！', en: 'Done, you are on the list below. Thank you!' },
     name_refused: { zh: '名字最多 30 个字，不能有网址或号码。', en: 'Names can have up to 30 characters, and no web addresses or phone numbers.' },
     busy: { zh: '今天登记得太多了，请明天再来。', en: 'Too many entries today. Please try again tomorrow.' },
     failed: {
