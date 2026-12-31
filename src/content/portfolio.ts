@@ -14,12 +14,16 @@ export const works: Work[] = [
     kind: 'app',
     title: { zh: 'WorkTime 打卡记工时', en: 'WorkTime' },
     blurb: {
-      zh: '上班点一下，下班点一下，工时和工资它自己算。安卓和 iPhone 都能用，浏览器打开就行。',
-      en: 'Tap when you start, tap when you stop. It works out the hours and the pay. Opens in the browser, on Android and iPhone.',
+      zh: '上班点一下，下班点一下，工时和工资它自己算。',
+      en: 'Tap when you start, tap when you stop. It works out the hours and the pay.',
     },
     cover: './images/covers/work-time.jpg',
     video: { zh: 'https://www.bilibili.com/video/BV1jP2DziEps/', en: 'https://youtu.be/vEMLgZrEX94' },
-    action: { label: { zh: '打开', en: 'Open' }, href: 'https://swang-song.github.io/worktime/' },
+    action: {
+      label: { zh: '点此进入记工时页面', en: 'Open WorkTime' },
+      href: 'https://swang-song.github.io/worktime/',
+      hint: { zh: '安卓和 iPhone 都能用，浏览器打开就行。', en: 'Opens in the browser, on Android and iPhone.' },
+    },
     howTo: [
       {
         zh: '用 iPhone 的话，先把它添加到主屏幕，再开始记。图标里的记录和 Safari 里的是分开的。',

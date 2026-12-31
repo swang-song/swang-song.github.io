@@ -20,10 +20,11 @@ export const timeline: TimelineEntry[] = [
   {
     id: 'worktime',
     start: '2026-07',
-    title: { zh: 'WorkTime 打卡记工时', en: 'WorkTime' },
+    title: { zh: 'WorkTime', en: 'WorkTime' },
+    place: { zh: '打卡记工时的网页应用', en: 'Web app for recording work hours' },
     story: {
-      zh: '上班点一下，下班点一下，工时和工资它自己算。我很多朋友现在还在用。',
-      en: 'Tap when you start, tap when you stop. It works out the hours and the pay. A lot of my friends still use it.',
+      zh: '自动算出工时和工资，很多朋友在用。',
+      en: 'Calculates hours and pay from shifts. Used by friends.',
     },
     work: 'work-time',
   },
@@ -32,9 +33,10 @@ export const timeline: TimelineEntry[] = [
     start: '2026-01',
     end: '2026-04',
     title: { zh: '电子斗蛐蛐助手', en: 'Auto Gladiators Helper' },
+    place: { zh: 'Dota 2 自定义游戏的 Windows 应用', en: 'Windows app for a Dota 2 custom game' },
     story: {
-      zh: '电子斗蛐蛐是 Dota 2 的自定义游戏，八个人每轮两两对战，下一轮打谁，游戏不告诉你。我自己找出了配对的规律，做了这个助手，提前告诉你对手是谁。',
-      en: 'Auto Gladiators is a Dota 2 custom game. Eight players are paired off every round, and the game does not tell you who you fight next. I worked out the matchmaking rule and built a helper that tells you in advance.',
+      zh: '玩家不知道下一轮打谁。我从对局数据里找出配对规律，做了应用来预测对手。',
+      en: 'Players do not know who they will fight next. I found the matchmaking rule from match data and built an app that predicts the next opponent.',
     },
     work: 'auto-gladiators-helper',
   },
