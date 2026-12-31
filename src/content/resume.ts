@@ -18,6 +18,16 @@ const code: L10n = { zh: '代码', en: 'Code' }
 
 export const timeline: TimelineEntry[] = [
   {
+    id: 'worktime',
+    start: '2026-07',
+    title: { zh: 'WorkTime 打卡记工时', en: 'WorkTime' },
+    story: {
+      zh: '上班点一下，下班点一下，工时和工资它自己算。我很多朋友现在还在用。',
+      en: 'Tap when you start, tap when you stop. It works out the hours and the pay. A lot of my friends still use it.',
+    },
+    work: 'work-time',
+  },
+  {
     id: 'agh',
     start: '2026-01',
     end: '2026-04',
