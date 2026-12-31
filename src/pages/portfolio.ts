@@ -1,7 +1,7 @@
 /**
- * Portfolio: one card per piece of work, leading to its own page. As soon as
- * there are both apps and videos a filter appears. The chosen category is kept
- * in the address (#apps, #videos), so a filtered view can be linked to.
+ * Portfolio: one card per piece of work, leading to its own page, with a filter
+ * above them. A category has a button as soon as there is a work in it. The chosen
+ * category is kept in the address (#apps, #videos), so it can be linked to.
  */
 import '../styles/base.css'
 import '../styles/portfolio.css'
@@ -18,9 +18,8 @@ type Filter = 'all' | WorkKind
 const HASHES: Record<string, Filter> = { '#apps': 'app', '#videos': 'video' }
 const hashOf = (f: Filter) => Object.keys(HASHES).find((h) => HASHES[h] === f) ?? ''
 
-/** With one kind of work there is nothing to choose. */
-const hasFilter = new Set(works.map((w) => w.kind)).size > 1
-const fromAddress = (): Filter => (hasFilter && HASHES[location.hash]) || 'all'
+const kinds = (['app', 'video'] satisfies WorkKind[]).filter((k) => works.some((w) => w.kind === k))
+const fromAddress = (): Filter => kinds.find((k) => k === HASHES[location.hash]) ?? 'all'
 
 let filter = fromAddress()
 
@@ -71,13 +70,9 @@ mountPage({
   render: () => html`
     <header class="page-head">
       <h1>${t(ui.portfolio.heading)}</h1>
-      ${hasFilter
-        ? html`
-            <div class="filter" role="group" aria-label="${t(ui.portfolio.filterGroup)}">
-              ${filterButton('all', t(ui.portfolio.all))} ${filterButton('app', t(ui.portfolio.kinds.app))} ${filterButton('video', t(ui.portfolio.kinds.video))}
-            </div>
-          `
-        : null}
+      <div class="filter" role="group" aria-label="${t(ui.portfolio.filterGroup)}">
+        ${filterButton('all', t(ui.portfolio.all))} ${kinds.map((k) => filterButton(k, t(ui.portfolio.kinds[k])))}
+      </div>
     </header>
     <ul class="works">
       ${works.map(card)}
