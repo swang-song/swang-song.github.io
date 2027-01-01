@@ -18,6 +18,18 @@ const code: L10n = { zh: '代码', en: 'Code' }
 
 export const timeline: TimelineEntry[] = [
   {
+    id: 'dayali',
+    start: '2026-05',
+    end: '2026-11',
+    title: { zh: '前厅服务员', en: 'Front of House' },
+    place: { zh: '大鸭梨，墨尔本', en: 'Da Ya Li, Melbourne' },
+    story: {
+      zh: '订位扎堆、点菜难、上菜乱。我找出原因，提出改法，做了三个能点开看的演示。',
+      en: 'Bookings came in waves, ordering was hard and dishes came out in no order. I found the causes, proposed fixes and built three demos.',
+    },
+    work: 'dayali-ideas',
+  },
+  {
     id: 'worktime',
     start: '2026-07',
     title: { zh: 'WorkTime', en: 'WorkTime' },

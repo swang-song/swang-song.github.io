@@ -1,7 +1,7 @@
 /**
  * Portfolio: one card per piece of work, leading to its own page, with a filter
  * above them. A category has a button as soon as there is a work in it. The chosen
- * category is kept in the address (#apps, #travel), so it can be linked to.
+ * category is kept in the address (#apps, #dayali, #travel), so it can be linked to.
  */
 import '../styles/base.css'
 import '../styles/filter.css'
@@ -16,10 +16,10 @@ import { pick, t } from '../lib/i18n'
 
 type Filter = 'all' | WorkKind
 
-const HASHES: Record<string, Filter> = { '#apps': 'app', '#travel': 'travel' }
+const HASHES: Record<string, Filter> = { '#apps': 'app', '#dayali': 'dayali', '#travel': 'travel' }
 const hashOf = (f: Filter) => Object.keys(HASHES).find((h) => HASHES[h] === f) ?? ''
 
-const kinds = (['app', 'travel'] satisfies WorkKind[]).filter((k) => works.some((w) => w.kind === k))
+const kinds = (['app', 'dayali', 'travel'] satisfies WorkKind[]).filter((k) => works.some((w) => w.kind === k))
 const fromAddress = (): Filter => kinds.find((k) => k === HASHES[location.hash]) ?? 'all'
 
 let filter = fromAddress()

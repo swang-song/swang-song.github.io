@@ -35,6 +35,7 @@ export const ui = {
     all: { zh: '全部', en: 'All' },
     kinds: {
       app: { zh: '应用', en: 'Apps' },
+      dayali: { zh: '大鸭梨', en: 'Da Ya Li' },
       travel: { zh: '旅行', en: 'Travel' },
     } satisfies Record<WorkKind, L10n>,
     comingSoon: { zh: '即将发布', en: 'Coming soon' },

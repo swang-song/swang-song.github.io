@@ -10,6 +10,26 @@ import type { Work } from './types'
 
 export const works: Work[] = [
   {
+    id: 'dayali-ideas',
+    kind: 'dayali',
+    title: { zh: '大鸭梨建议汇总', en: 'Da Ya Li: my suggestions for improvement' },
+    blurb: {
+      zh: '我当服务员时看到的问题，背后的原因，和我想到的改法。',
+      en: 'The problems I saw as a waiter, what caused them, and what I would change.',
+    },
+    cover: './images/covers/dayali-ideas.jpg',
+    note: { zh: '已离职。', en: 'I have since left Da Ya Li.' },
+    video: { zh: null, en: null },
+    action: {
+      label: { zh: '点此打开完整的建议文件和 Demo', en: 'Open the full proposal and demos' },
+      href: 'https://swang-song.github.io/dayali-proposal.html',
+      hint: {
+        zh: '顾客原话、新点菜系统、大鸭梨 App、出单模拟器都在里面，点开就能看。',
+        en: 'With the guests’ own words, the new ordering demo, the app demo and the order simulator, all there to look at.',
+      },
+    },
+  },
+  {
     id: 'tasmania',
     kind: 'travel',
     title: { zh: '塔斯马尼亚 GO GO GO！', en: 'Tasmania GO GO GO!' },

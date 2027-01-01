@@ -53,7 +53,7 @@ export interface Referee {
 }
 
 /** The categories of the Portfolio: what a work is about, not that there is a video, since every work has one. */
-export type WorkKind = 'app' | 'travel'
+export type WorkKind = 'app' | 'dayali' | 'travel'
 
 export interface Film {
   /** 16:9 picture under public/. One per language if it has words in it. */
@@ -83,7 +83,7 @@ export interface Work extends Film {
   note?: L10n
   /** A second, shorter film on the same page. Two buttons above the picture switch between them. */
   trailer?: Film
-  /** Apps only: where to get it, and what to know before the click. null shows "coming soon" instead of a link. */
+  /** Apps and the Da Ya Li pages: where to get it, and what to know before the click. null shows "coming soon" instead of a link. */
   action?: { label: L10n; href: string | null; hint?: L10n }
   /** Short steps and things to watch out for. */
   howTo?: L10n[]

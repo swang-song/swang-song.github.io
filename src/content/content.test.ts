@@ -77,8 +77,8 @@ describe('timeline', () => {
   })
 
   it('is listed newest first', () => {
-    const starts = timeline.map((e) => at(e.start))
-    for (let i = 1; i < starts.length; i++) expect(starts[i], timeline[i].id).toBeLessThanOrEqual(starts[i - 1])
+    const ends = timeline.map((e) => at(e.end ?? e.start))
+    for (let i = 1; i < ends.length; i++) expect(ends[i], timeline[i].id).toBeLessThanOrEqual(ends[i - 1])
   })
 
   it('has valid dates, and no period ends before it starts', () => {
@@ -99,6 +99,7 @@ describe('portfolio', () => {
   it('has unique ids that do not clash with the filter addresses', () => {
     expect(new Set(ids).size).toBe(ids.length)
     expect(ids).not.toContain('apps')
+    expect(ids).not.toContain('dayali')
     expect(ids).not.toContain('travel')
   })
 
@@ -133,8 +134,8 @@ describe('portfolio', () => {
     for (const w of works) if (w.trailer) for (const f of [w, w.trailer]) expect(f.length, w.id).toMatch(/^\d+:\d\d$/)
   })
 
-  it('offers an action on apps, and only on apps', () => {
-    for (const w of works) expect(Boolean(w.action), w.id).toBe(w.kind === 'app')
+  it('offers an action on every app and on no trip', () => {
+    for (const w of works) if (w.kind !== 'dayali') expect(Boolean(w.action), w.id).toBe(w.kind === 'app')
   })
 })
 
