@@ -39,6 +39,10 @@
   background: var(--panel);
 }
 
+.filter + .film {
+  margin-top: 20px;
+}
+
 .film img {
   width: 100%;
 }
@@ -66,6 +70,10 @@
   width: min(100%, 26rem, calc(82vh * 9 / 16));
   aspect-ratio: 9 / 16;
   margin-inline: auto;
+}
+
+.film--tall + .film-elsewhere {
+  text-align: center;
 }
 
 .get {

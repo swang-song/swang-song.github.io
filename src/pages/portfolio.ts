@@ -1,9 +1,10 @@
 /**
  * Portfolio: one card per piece of work, leading to its own page, with a filter
  * above them. A category has a button as soon as there is a work in it. The chosen
- * category is kept in the address (#apps, #videos), so it can be linked to.
+ * category is kept in the address (#apps, #travel), so it can be linked to.
  */
 import '../styles/base.css'
+import '../styles/filter.css'
 import '../styles/portfolio.css'
 import { icons } from '../app/icons'
 import { mountPage, onAction } from '../app/shell'
@@ -11,14 +12,14 @@ import { works } from '../content/portfolio'
 import type { Work, WorkKind } from '../content/types'
 import { ui } from '../content/ui'
 import { html, type SafeHtml } from '../lib/html'
-import { t } from '../lib/i18n'
+import { pick, t } from '../lib/i18n'
 
 type Filter = 'all' | WorkKind
 
-const HASHES: Record<string, Filter> = { '#apps': 'app', '#videos': 'video' }
+const HASHES: Record<string, Filter> = { '#apps': 'app', '#travel': 'travel' }
 const hashOf = (f: Filter) => Object.keys(HASHES).find((h) => HASHES[h] === f) ?? ''
 
-const kinds = (['app', 'video'] satisfies WorkKind[]).filter((k) => works.some((w) => w.kind === k))
+const kinds = (['app', 'travel'] satisfies WorkKind[]).filter((k) => works.some((w) => w.kind === k))
 const fromAddress = (): Filter => kinds.find((k) => k === HASHES[location.hash]) ?? 'all'
 
 let filter = fromAddress()
@@ -30,8 +31,8 @@ function card(w: Work): SafeHtml {
   return html`
     <li class="work" id="${w.id}" data-kind="${w.kind}" style="view-transition-name: work-${w.id}" ${shown(w) ? null : html`hidden`}>
       <div class="work__cover">
-        <img src="${w.cover}" width="1280" height="720" alt="" decoding="async" />
-        ${w.kind === 'video' ? html`<span class="play">${icons.play}</span>` : null}
+        <img src="${pick(w.cover)}" width="1280" height="720" alt="" decoding="async" />
+        ${w.action ? null : html`<span class="play">${icons.play}</span>`}
       </div>
       <h2 class="work__title"><a href="./${w.id}.html">${t(w.title)}</a></h2>
       <p class="work__blurb">${t(w.blurb)}</p>

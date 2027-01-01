@@ -35,11 +35,14 @@ export const ui = {
     all: { zh: '全部', en: 'All' },
     kinds: {
       app: { zh: '应用', en: 'Apps' },
-      video: { zh: '视频', en: 'Videos' },
+      travel: { zh: '旅行', en: 'Travel' },
     } satisfies Record<WorkKind, L10n>,
     comingSoon: { zh: '即将发布', en: 'Coming soon' },
     open: { zh: '点开看看', en: 'Take a look' },
     play: { zh: '播放', en: 'Play' },
+    filmGroup: { zh: '完整版或预告片', en: 'Full film or trailer' },
+    fullFilm: { zh: '完整版', en: 'Full film' },
+    trailer: { zh: '预告片', en: 'Trailer' },
     /** Under the video: the way out when its site does not open. Chinese plays Bilibili, English YouTube. */
     playElsewhere: { zh: '打不开？去 YouTube 看', en: 'Not playing? Watch on Bilibili' },
     howTo: { zh: '怎么用', en: 'How to use it' },

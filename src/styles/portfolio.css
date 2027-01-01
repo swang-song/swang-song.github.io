@@ -1,29 +1,4 @@
-/* Portfolio: a filter and a grid of covers. */
-
-.filter {
-  display: inline-flex;
-  gap: 4px;
-  margin-top: 28px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--panel);
-}
-
-.filter__btn {
-  min-height: 40px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--ink);
-  font-size: 0.9375rem;
-}
-
-.filter__btn[aria-pressed='true'] {
-  background: var(--btn);
-  color: var(--btn-ink);
-  font-weight: 500;
-}
+/* Portfolio: a grid of covers. The buttons above it are in filter.css. */
 
 .works {
   display: grid;
@@ -129,12 +104,6 @@
 
 ::view-transition-group(*) {
   animation-duration: 0.35s;
-}
-
-@media (pointer: coarse) {
-  .filter__btn {
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 640px) {

@@ -52,20 +52,27 @@ export interface Referee {
   contact?: string
 }
 
-/** 'app' is something visitors can use themselves; everything else is a video. */
-export type WorkKind = 'app' | 'video'
+/** The categories of the Portfolio: what a work is about, not that there is a video, since every work has one. */
+export type WorkKind = 'app' | 'travel'
 
-export interface Work {
+export interface Film {
+  /** 16:9 picture under public/. One per language if it has words in it. */
+  cover: string | L10n
+  /** The normal Bilibili link for Chinese, the YouTube link for English. null shows the cover alone. */
+  video: { zh: string | null; en: string | null; /** 9:16 instead of 16:9 */ tall?: boolean }
+  /** '36:50'. Shown where there is a trailer to choose between. */
+  length?: string
+}
+
+export interface Work extends Film {
   id: string
   kind: WorkKind
   title: L10n
   blurb: L10n
-  /** 16:9 picture under public/. */
-  cover: string
   /** A line that must travel with the work. */
   note?: L10n
-  /** The video: the normal Bilibili link for Chinese, the YouTube link for English. null shows the cover alone. */
-  video: { zh: string | null; en: string | null; /** 9:16 instead of 16:9 */ tall?: boolean }
+  /** A second, shorter film on the same page. Two buttons above the picture switch between them. */
+  trailer?: Film
   /** Apps only: where to get it, and what to know before the click. null shows "coming soon" instead of a link. */
   action?: { label: L10n; href: string | null; hint?: L10n }
   /** Short steps and things to watch out for. */

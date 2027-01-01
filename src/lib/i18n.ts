@@ -93,6 +93,11 @@ export function t(text: L10n): string {
   return text[current]
 }
 
+/** The same for something that may be one for both languages, such as a picture without words. */
+export function pick(value: string | L10n): string {
+  return typeof value === 'string' ? value : t(value)
+}
+
 function applyToDocument() {
   document.documentElement.lang = current === 'zh' ? 'zh-CN' : 'en'
 }

@@ -10,6 +10,20 @@ import type { Work } from './types'
 
 export const works: Work[] = [
   {
+    id: 'tasmania',
+    kind: 'travel',
+    title: { zh: '塔斯马尼亚 GO GO GO！', en: 'Tasmania GO GO GO!' },
+    blurb: { zh: '五天，四个人，一座岛。', en: 'Five days, four friends, one island.' },
+    cover: { zh: './images/covers/tasmania-zh.jpg', en: './images/covers/tasmania-en.jpg' },
+    video: { zh: 'https://www.bilibili.com/video/BV1c324zCEkB/', en: 'https://youtu.be/EaoPRqUQnwc' },
+    length: '36:50',
+    trailer: {
+      cover: { zh: './images/covers/tasmania-trailer-zh.jpg', en: './images/covers/tasmania-trailer-en.jpg' },
+      video: { zh: 'https://www.bilibili.com/video/BV1ui24z4ExR/', en: 'https://www.youtube.com/shorts/EGmyaCj2AYM', tall: true },
+      length: '1:53',
+    },
+  },
+  {
     id: 'work-time',
     kind: 'app',
     title: { zh: 'WorkTime 打卡记工时', en: 'WorkTime' },

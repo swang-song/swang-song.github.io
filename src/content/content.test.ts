@@ -36,7 +36,7 @@ function collectPairs(value: unknown, path: string, out: Pair[]) {
 const pairs: Pair[] = []
 collectPairs({ about, timeline }, 'resume', pairs)
 // Video addresses have the same shape as texts, but may be empty.
-collectPairs(works.map((w) => ({ ...w, video: null })), 'portfolio', pairs)
+collectPairs(works.map((w) => ({ ...w, video: null, trailer: { ...w.trailer, video: null } })), 'portfolio', pairs)
 collectPairs({ supportIntro, note }, 'support', pairs)
 collectPairs(referees, 'referees', pairs)
 collectPairs(ui, 'ui', pairs)
@@ -94,11 +94,12 @@ describe('timeline', () => {
 
 describe('portfolio', () => {
   const ids = works.map((w) => w.id)
+  const films = works.flatMap((w) => (w.trailer ? [w, w.trailer] : [w]))
 
   it('has unique ids that do not clash with the filter addresses', () => {
     expect(new Set(ids).size).toBe(ids.length)
     expect(ids).not.toContain('apps')
-    expect(ids).not.toContain('videos')
+    expect(ids).not.toContain('travel')
   })
 
   it('has every item the timeline points at', () => {
@@ -114,7 +115,7 @@ describe('portfolio', () => {
       expect(page).toContain(`<title>${w.title.en} · `)
       expect(page).toContain(`<meta name="description" content="${w.blurb.en}" />`)
     }
-    expect(readdirSync(inPublic('images/covers')).map((f) => `./images/covers/${f}`).sort()).toEqual(works.map((w) => w.cover).sort())
+    expect(readdirSync(inPublic('images/covers')).map((f) => `./images/covers/${f}`).sort()).toEqual(films.flatMap(({ cover }) => (typeof cover === 'string' ? cover : Object.values(cover))).sort())
   })
 
   it('has the pictures under the steps', () => {
@@ -122,10 +123,14 @@ describe('portfolio', () => {
   })
 
   it('plays Bilibili in Chinese and YouTube in English', () => {
-    for (const { id, video } of works) {
-      if (video.zh) expect(playerUrl(video.zh), id).toContain('player.bilibili.com')
-      if (video.en) expect(playerUrl(video.en), id).toContain('youtube-nocookie.com')
+    for (const { video } of films) {
+      if (video.zh) expect(playerUrl(video.zh), video.zh).toContain('player.bilibili.com')
+      if (video.en) expect(playerUrl(video.en), video.en).toContain('youtube-nocookie.com')
     }
+  })
+
+  it('says how long both films are where there is a trailer', () => {
+    for (const w of works) if (w.trailer) for (const f of [w, w.trailer]) expect(f.length, w.id).toMatch(/^\d+:\d\d$/)
   })
 
   it('offers an action on apps, and only on apps', () => {
