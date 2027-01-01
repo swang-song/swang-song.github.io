@@ -15,11 +15,11 @@ export const works: Work[] = [
     title: { zh: '塔斯马尼亚 GO GO GO！', en: 'Tasmania GO GO GO!' },
     blurb: { zh: '五天，四个人，一座岛。', en: 'Five days, four friends, one island.' },
     cover: { zh: './images/covers/tasmania-zh.jpg', en: './images/covers/tasmania-en.jpg' },
-    video: { zh: 'https://www.bilibili.com/video/BV1c324zCEkB/', en: 'https://youtu.be/EaoPRqUQnwc' },
+    video: { zh: 'https://www.bilibili.com/video/BV1c324zCEkB/', bilibili: { aid: 117881400529288, cid: 44953767012 }, en: 'https://youtu.be/EaoPRqUQnwc' },
     length: '36:50',
     trailer: {
       cover: { zh: './images/covers/tasmania-trailer-zh.jpg', en: './images/covers/tasmania-trailer-en.jpg' },
-      video: { zh: 'https://www.bilibili.com/video/BV1ui24z4ExR/', en: 'https://www.youtube.com/shorts/EGmyaCj2AYM', tall: true },
+      video: { zh: 'https://www.bilibili.com/video/BV1ui24z4ExR/', bilibili: { aid: 117881132160312, cid: 44953176130 }, en: 'https://www.youtube.com/shorts/EGmyaCj2AYM', tall: true },
       length: '1:53',
     },
   },
@@ -32,7 +32,7 @@ export const works: Work[] = [
       en: 'Tap when you start, tap when you stop. It works out the hours and the pay.',
     },
     cover: './images/covers/work-time.jpg',
-    video: { zh: 'https://www.bilibili.com/video/BV1jP2DziEps/', en: 'https://youtu.be/vEMLgZrEX94' },
+    video: { zh: 'https://www.bilibili.com/video/BV1jP2DziEps/', bilibili: { aid: 117879202779191, cid: 44938365059 }, en: 'https://youtu.be/vEMLgZrEX94' },
     action: {
       label: { zh: '点此进入记工时页面', en: 'Open WorkTime' },
       href: 'https://swang-song.github.io/worktime/',
@@ -58,7 +58,7 @@ export const works: Work[] = [
       en: 'Auto Gladiators, a Dota 2 custom game, does not tell you who you fight next. This helper does.',
     },
     cover: './images/covers/auto-gladiators-helper.jpg',
-    video: { zh: 'https://www.bilibili.com/video/BV1un2CzrEoW/', en: 'https://youtu.be/Na1EcZK8vvU' },
+    video: { zh: 'https://www.bilibili.com/video/BV1un2CzrEoW/', bilibili: { aid: 117875360729098, cid: 44921389505 }, en: 'https://youtu.be/Na1EcZK8vvU' },
     action: {
       label: { zh: '点此下载', en: 'Download' },
       href: 'https://github.com/swang-song/AutoGladiatorsHelper/releases/latest/download/AutoGladiatorsHelper.zip',

@@ -59,7 +59,17 @@ export interface Film {
   /** 16:9 picture under public/. One per language if it has words in it. */
   cover: string | L10n
   /** The normal Bilibili link for Chinese, the YouTube link for English. null shows the cover alone. */
-  video: { zh: string | null; en: string | null; /** 9:16 instead of 16:9 */ tall?: boolean }
+  video: {
+    zh: string | null
+    en: string | null
+    /**
+     * Bilibili's own numbers for the film and its file: its player on phones shows an error without them.
+     * They are in the embed code under 分享 on the film's page. A replaced file gets a new cid.
+     */
+    bilibili?: { aid: number; cid: number }
+    /** 9:16 instead of 16:9 */
+    tall?: boolean
+  }
   /** '36:50'. Shown where there is a trailer to choose between. */
   length?: string
 }

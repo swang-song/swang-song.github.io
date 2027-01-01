@@ -71,7 +71,7 @@ function player(w: Work, f: Film): SafeHtml {
   const cover = html`<img src="${pick(f.cover)}" width="1280" height="720" alt="" />`
   const [url, other] = videosOf(f)
   if (!url) return html`<div class="film">${cover}</div>`
-  const src = playing?.lang === getLang() ? playerUrl(playing.url) : null
+  const src = playing?.lang === getLang() ? playerUrl(playing.url, f.video.bilibili) : null
   return html`
     ${src
       ? html`

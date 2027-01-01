@@ -63,6 +63,7 @@ describe('video links', () => {
     const youtube = 'https://www.youtube-nocookie.com/embed/rQ1m80KghEE?autoplay=1&rel=0'
     for (const link of ['https://youtube.com/shorts/rQ1m80KghEE', 'https://www.youtube.com/watch?v=rQ1m80KghEE&t=3', 'https://youtu.be/rQ1m80KghEE?si=x']) expect(playerUrl(link), link).toBe(youtube)
     expect(playerUrl('https://www.bilibili.com/video/BV1dw2NzuEUX/')).toBe('https://player.bilibili.com/player.html?bvid=BV1dw2NzuEUX&autoplay=1&danmaku=0')
+    expect(playerUrl('https://www.bilibili.com/video/BV1dw2NzuEUX/', { aid: 12, cid: 345 })).toBe('https://player.bilibili.com/player.html?bvid=BV1dw2NzuEUX&aid=12&cid=345&autoplay=1&danmaku=0')
   })
 
   it('leaves other links alone', () => {

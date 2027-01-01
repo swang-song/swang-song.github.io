@@ -124,7 +124,7 @@ describe('portfolio', () => {
 
   it('plays Bilibili in Chinese and YouTube in English', () => {
     for (const { video } of films) {
-      if (video.zh) expect(playerUrl(video.zh), video.zh).toContain('player.bilibili.com')
+      if (video.zh) expect(playerUrl(video.zh, video.bilibili), video.zh).toMatch(/player\.bilibili\.com.*&aid=\d+&cid=\d+&/)
       if (video.en) expect(playerUrl(video.en), video.en).toContain('youtube-nocookie.com')
     }
   })

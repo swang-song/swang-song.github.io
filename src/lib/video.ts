@@ -1,5 +1,8 @@
-/** The player address behind a normal YouTube or Bilibili link, or null when the link is of another kind. */
-export function playerUrl(link: string): string | null {
+/**
+ * The player address behind a normal YouTube or Bilibili link, or null when the link is of another kind.
+ * Without its own numbers Bilibili's player on phones has to ask for them first, which Bilibili refuses.
+ */
+export function playerUrl(link: string, numbers?: { aid: number; cid: number }): string | null {
   const { hostname, pathname, searchParams } = new URL(link)
   const host = hostname.replace(/^(www|m)\./, '')
   const parts = pathname.split('/').filter(Boolean)
@@ -10,7 +13,7 @@ export function playerUrl(link: string): string | null {
   if (youtube) return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtube)}?autoplay=1&rel=0`
 
   if (host === 'bilibili.com' && parts[0] === 'video' && parts[1]) {
-    return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(parts[1])}&autoplay=1&danmaku=0`
+    return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(parts[1])}${numbers ? `&aid=${numbers.aid}&cid=${numbers.cid}` : ''}&autoplay=1&danmaku=0`
   }
   return null
 }
