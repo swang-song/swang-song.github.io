@@ -21,6 +21,12 @@ export const works: Work[] = [
     note: { zh: '已离职。', en: 'I have since left Da Ya Li.' },
     video: { zh: 'https://www.bilibili.com/video/BV1vY2YzXEv4/', bilibili: { aid: 117886081499157, cid: 44977423774 }, en: 'https://youtu.be/delvFvYMIk4' },
     length: '13:40',
+    trailer: {
+      name: { zh: '2分钟版', en: 'In 2 minutes' },
+      cover: { zh: './images/covers/dayali-ideas-short-zh.jpg', en: './images/covers/dayali-ideas-short-en.jpg' },
+      video: { zh: 'https://www.bilibili.com/video/BV1WZ2vzVE9z/', bilibili: { aid: 117886584623081, cid: 44980701649 }, en: 'https://youtu.be/SA8etz_0tTM' },
+      length: '2:01',
+    },
     action: {
       label: { zh: '点此打开完整的建议文件和 Demo', en: 'Open the full proposal and demos' },
       href: 'https://swang-song.github.io/dayali-proposal.html',

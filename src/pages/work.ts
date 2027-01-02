@@ -67,7 +67,7 @@ function videosOf({ video: { zh, en } }: Film): string[] {
 
 /** The cover, or the video behind it. Nothing is loaded from the video site before the click. */
 function player(w: Work, f: Film): SafeHtml {
-  const title = f === w ? t(w.title) : `${t(w.title)} ${t(ui.portfolio.trailer)}`
+  const title = f === w ? t(w.title) : `${t(w.title)} ${t(f.name ?? ui.portfolio.trailer)}`
   const cover = html`<img src="${pick(f.cover)}" width="1280" height="720" alt="" />`
   const [url, other] = videosOf(f)
   if (!url) return html`<div class="film">${cover}</div>`
@@ -95,7 +95,7 @@ function choice(w: Work): SafeHtml | null {
     html`<button type="button" class="filter__btn" data-action="film" data-film="${id}" data-focus-key="film-${id}" aria-pressed="${f === film ? 'true' : 'false'}">${label} <span class="filter__more">${f.length}</span></button>`
   return html`
     <div class="filter" role="group" aria-label="${t(ui.portfolio.filmGroup)}">
-      ${button('full', t(ui.portfolio.fullFilm), w)} ${button('trailer', t(ui.portfolio.trailer), w.trailer)}
+      ${button('full', t(ui.portfolio.fullFilm), w)} ${button('trailer', t(w.trailer.name ?? ui.portfolio.trailer), w.trailer)}
     </div>
   `
 }

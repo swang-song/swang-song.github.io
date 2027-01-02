@@ -41,7 +41,7 @@ export const ui = {
     comingSoon: { zh: '即将发布', en: 'Coming soon' },
     open: { zh: '点开看看', en: 'Take a look' },
     play: { zh: '播放', en: 'Play' },
-    filmGroup: { zh: '完整版或预告片', en: 'Full film or trailer' },
+    filmGroup: { zh: '完整版或短的', en: 'Full film or the short one' },
     fullFilm: { zh: '完整版', en: 'Full film' },
     trailer: { zh: '预告片', en: 'Trailer' },
     /** Under the video: the way out when its site does not open. Chinese plays Bilibili, English YouTube. */

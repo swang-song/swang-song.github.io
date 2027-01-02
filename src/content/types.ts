@@ -72,6 +72,8 @@ export interface Film {
   }
   /** '36:50'. Shown where there is a trailer to choose between. */
   length?: string
+  /** What the second film is called when it is not a trailer. */
+  name?: L10n
 }
 
 export interface Work extends Film {
